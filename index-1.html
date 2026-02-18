@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>TCEK Result Portal</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2ff;
+    margin: 0;
+    padding: 0;
+}
+
+.header {
+    background: #002147;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+.container {
+    width: 80%;
+    margin: 30px auto;
+    background: white;
+    padding: 25px;
+    box-shadow: 0px 0px 10px gray;
+    border-radius: 8px;
+}
+
+input, select {
+    padding: 8px;
+    margin: 8px 0;
+    width: 100%;
+}
+
+button {
+    background: #002147;
+    color: white;
+    padding: 10px;
+    border: none;
+    width: 100%;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #004aad;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    background: #002147;
+    color: white;
+}
+
+.loading {
+    text-align: center;
+    font-size: 20px;
+    color: #002147;
+}
+
+.result-info {
+    margin-top: 20px;
+}
+
+.pass {
+    color: green;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.prank {
+    margin-top: 40px;
+    color: red;
+    font-weight: bold;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>TCEK – Autonomous Engineering College</h2>
+    <p>B.Tech Semester I Examination Results</p>
+</div>
+
+<div class="container" id="loginPage">
+    <h3>Student Login</h3>
+    <input type="text" id="hallticket" placeholder="Enter Hall Ticket Number" required>
+    <input type="text" id="name" placeholder="Enter Student Name" required>
+    <input type="date" id="dob" required>
+    
+    <select id="branch">
+        <option value="ECE">ECE</option>
+        <option value="CSE">CSE</option>
+        <option value="EEE">EEE</option>
+        <option value="CSM">CSM</option>
+        <option value="AIML">AIML</option>
+    </select>
+
+    <button onclick="showLoading()">Login</button>
+</div>
+
+<div class="container" id="loadingPage" style="display:none;">
+    <div class="loading">
+        Fetching Results... Please Wait ⏳
+    </div>
+</div>
+
+<div class="container" id="resultPage" style="display:none;">
+    <h3>Examination Result</h3>
+
+    <div class="result-info">
+        <p><strong>Hall Ticket No:</strong> <span id="rHall"></span></p>
+        <p><strong>Name:</strong> <span id="rName"></span></p>
+        <p><strong>Date of Birth:</strong> <span id="rDob"></span></p>
+        <p><strong>Branch:</strong> <span id="rBranch"></span></p>
+    </div>
+
+    <table id="marksTable">
+        <tr>
+            <th>Subject</th>
+            <th>Marks</th>
+            <th>Grade</th>
+        </tr>
+    </table>
+
+    <p class="pass">Result: PASS</p>
+    <p><strong>SGPA:</strong> <span id="sgpa"></span></p>
+
+    <div class="prank">
+        🎉 Congratulations Topper! 🎉 <br><br>
+        Wait... before you inform your parents 😆 <br>
+        This is a DEMO PRANK Result Portal! <br><br>
+        If you really scored 9.8+, Party is pending 😜
+    </div>
+</div>
+
+<script>
+function showLoading() {
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("loadingPage").style.display = "block";
+    setTimeout(generateResult, 3000);
+}
+
+function generateResult() {
+
+    document.getElementById("loadingPage").style.display = "none";
+    document.getElementById("resultPage").style.display = "block";
+
+    let hall = document.getElementById("hallticket").value;
+    let name = document.getElementById("name").value;
+    let dob = document.getElementById("dob").value;
+    let branch = document.getElementById("branch").value;
+
+    document.getElementById("rHall").innerText = hall;
+    document.getElementById("rName").innerText = name;
+    document.getElementById("rDob").innerText = dob;
+    document.getElementById("rBranch").innerText = branch;
+
+    let subjects = [
+        "Programming for Problem Solving",
+        "English Language & Communication Skills",
+        "Mathematics and Calculus",
+        "Engineering Physics",
+        "Basic Electrical Engineering",
+        "Engineering Drawing",
+        "Physics Lab",
+        "Programming Lab"
+    ];
+
+    let table = document.getElementById("marksTable");
+    let total = 0;
+
+    for (let i = 0; i < subjects.length; i++) {
+
+        let marks = Math.floor(Math.random() * 4) + 7;
+        total += marks;
+
+        let grade = "";
+        if (marks == 10) grade = "O";
+        else if (marks == 9) grade = "A+";
+        else if (marks == 8) grade = "A";
+        else grade = "B+";
+
+        let row = table.insertRow();
+        row.insertCell(0).innerText = subjects[i];
+        row.insertCell(1).innerText = marks;
+        row.insertCell(2).innerText = grade;
+    }
+
+    let sgpa = (total / subjects.length).toFixed(2);
+    document.getElementById("sgpa").innerText = sgpa;
+}
+</script>
+
+</body>
+</html>
